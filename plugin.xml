@@ -4,7 +4,7 @@
   <display>Transfert de ticket</display>
   <version>1.2.2</version>
   <author>REINERT Joris</author>
-  <homepage></homepage>
+  <homepage>https://lrydark.github.io/tickettransfer/</homepage>
   <license>GPLv3</license>
   <minGlpiVersion>12.0.0</minGlpiVersion>
   <maxGlpiVersion>12.0.99</maxGlpiVersion>

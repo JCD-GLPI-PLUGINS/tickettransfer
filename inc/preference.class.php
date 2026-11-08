@@ -172,7 +172,7 @@ class PluginTickettransferPreference extends CommonDBTM
         echo "<input class='form-check-input' type='checkbox' id='tickettransfer_assign_on_transfer' name='assign_on_transfer' value='1'"
             . ($assign ? ' checked' : '') . ">";
         echo "<label class='form-check-label' for='tickettransfer_assign_on_transfer'>"
-            . __('Associer les utilisateurs transferes dans "Attribue a"', 'tickettransfer') . "</label>";
+            . __('Associer les utilisateurs transférés dans "Attribué à"', 'tickettransfer') . "</label>";
         echo "</div>";
         echo "</div>";
 
@@ -181,9 +181,9 @@ class PluginTickettransferPreference extends CommonDBTM
         echo "<input class='form-check-input' type='checkbox' id='tickettransfer_replace_on_transfer' name='replace_on_transfer' value='1'"
             . ($replace ? ' checked' : '') . ">";
         echo "<label class='form-check-label' for='tickettransfer_replace_on_transfer'>"
-            . __('Remplacer les utilisateurs deja attribues', 'tickettransfer') . "</label>";
+            . __('Remplacer les utilisateurs déjà attribués', 'tickettransfer') . "</label>";
         echo "</div>";
-        echo "<div class='form-text'>" . __('Si inactive, les utilisateurs transferes seront ajoutes aux existants.', 'tickettransfer') . "</div>";
+        echo "<div class='form-text'>" . __('Si inactive, les utilisateurs transférés seront ajoutés aux existants.', 'tickettransfer') . "</div>";
         echo "</div>";
 
         if ($allowPref) {
@@ -194,13 +194,13 @@ class PluginTickettransferPreference extends CommonDBTM
             echo "<input class='form-check-input' type='checkbox' id='tickettransfer_change_status_on_transfer' name='change_status_on_transfer' value='1'"
                 . ($changeStatus ? ' checked' : '') . ">";
             echo "<label class='form-check-label' for='tickettransfer_change_status_on_transfer'>"
-                . __('Modifier le statut du ticket apres transfert', 'tickettransfer') . "</label>";
+                . __('Modifier le statut du ticket après transfert', 'tickettransfer') . "</label>";
             echo "</div>";
-            echo "<div class='form-text'>" . __('Si actif, vous pourrez choisir le statut applique au ticket lors du transfert.', 'tickettransfer') . "</div>";
+            echo "<div class='form-text'>" . __('Si actif, vous pourrez choisir le statut appliqué au ticket lors du transfert.', 'tickettransfer') . "</div>";
             echo "</div>";
 
             echo "<div class='mb-3' id='tickettransfer_transfer_status_wrap'" . ($changeStatus ? '' : " style='display:none;'") . ">";
-            echo "<label class='form-label mb-1' for='dropdown_transfer_status'>" . __('Statut par defaut apres transfert', 'tickettransfer') . "</label>";
+            echo "<label class='form-label mb-1' for='dropdown_transfer_status'>" . __('Statut par défaut après transfert', 'tickettransfer') . "</label>";
             Ticket::dropdownStatus([
                 'name'  => 'transfer_status',
                 'value' => $transferStatus,

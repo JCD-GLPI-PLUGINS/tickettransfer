@@ -121,7 +121,10 @@ SQL;
                     'itemtype'      => Ticket::class,
                     'itemtype_link' => '',
                     'linked_action' => Log::HISTORY_LOG_SIMPLE_MESSAGE,
-                    'new_value'     => ['LIKE', PluginTickettransferTransfer::LEGACY_HISTORY_PATTERN],
+                    'OR'            => [
+                        ['new_value' => ['LIKE', PluginTickettransferTransfer::LEGACY_HISTORY_PATTERN]],
+                        ['new_value' => ['LIKE', PluginTickettransferTransfer::HISTORY_PATTERN]],
+                    ],
                 ]
             );
         }

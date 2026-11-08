@@ -18,9 +18,9 @@ if ($from_tab) {
 
 if (isset($_POST['update'])) {
     if (PluginTickettransferConfig::updateConfig($_POST)) {
-        Session::addMessageAfterRedirect(__('Configuration mise a jour.', 'tickettransfer'), true, INFO);
+        Session::addMessageAfterRedirect(__('Configuration mise à jour.', 'tickettransfer'), true, INFO);
     } else {
-        Session::addMessageAfterRedirect(__('Echec de la mise a jour.', 'tickettransfer'), true, ERROR);
+        Session::addMessageAfterRedirect(__('Échec de la mise à jour.', 'tickettransfer'), true, ERROR);
     }
     Html::back();
 }
@@ -53,13 +53,13 @@ echo "<div class='form-check'>";
 echo "<input class='form-check-input' type='checkbox' name='change_status_on_transfer' id='tickettransfer_config_change_status' value='1'"
     . ($cfgChangeStatus ? ' checked' : '') . ">";
 echo "<label class='form-check-label' for='tickettransfer_config_change_status'>"
-    . __('Modifier le statut du ticket apres transfert (valeur par defaut globale)', 'tickettransfer') . "</label>";
+    . __('Modifier le statut du ticket après transfert (valeur par défaut globale)', 'tickettransfer') . "</label>";
 echo "</div>";
-echo "<div class='form-text'>" . __('Statut applique par defaut lors d un transfert.', 'tickettransfer') . "</div>";
+echo "<div class='form-text'>" . __('Statut appliqué par défaut lors d’un transfert.', 'tickettransfer') . "</div>";
 echo "</div>";
 
 echo "<div class='col-md-6' id='tickettransfer_config_transfer_status_wrap'" . ($cfgChangeStatus ? '' : " style='display:none;'") . ">";
-echo "<label class='form-label mb-1' for='dropdown_transfer_status'>" . __('Statut par defaut apres transfert', 'tickettransfer') . "</label>";
+echo "<label class='form-label mb-1' for='dropdown_transfer_status'>" . __('Statut par défaut après transfert', 'tickettransfer') . "</label>";
 Ticket::dropdownStatus([
     'name'  => 'transfer_status',
     'value' => $cfgTransferStatus,
@@ -71,9 +71,9 @@ echo "<div class='form-check'>";
 echo "<input class='form-check-input' type='checkbox' name='allow_pref_status' id='tickettransfer_config_allow_pref' value='1'"
     . ($cfgAllowPref ? ' checked' : '') . ">";
 echo "<label class='form-check-label' for='tickettransfer_config_allow_pref'>"
-    . __('Autoriser la modification dans les preferences utilisateur', 'tickettransfer') . "</label>";
+    . __('Autoriser la modification dans les préférences utilisateur', 'tickettransfer') . "</label>";
 echo "</div>";
-echo "<div class='form-text'>" . __('Si desactive, le reglage est masque dans les preferences et n est plus pris en compte.', 'tickettransfer') . "</div>";
+echo "<div class='form-text'>" . __('Si désactivé, le réglage est masqué dans les préférences et n’est plus pris en compte.', 'tickettransfer') . "</div>";
 echo "</div>";
 
 echo "<div class='col-md-6'>";
@@ -83,7 +83,7 @@ echo "<input class='form-check-input' type='checkbox' name='allow_modal_status' 
 echo "<label class='form-check-label' for='tickettransfer_config_allow_modal'>"
     . __('Autoriser la modification depuis le modal de transfert', 'tickettransfer') . "</label>";
 echo "</div>";
-echo "<div class='form-text'>" . __('Si desactive, la liste deroulante du statut n apparait pas dans le modal.', 'tickettransfer') . "</div>";
+echo "<div class='form-text'>" . __('Si désactivé, la liste déroulante du statut n’apparaît pas dans le modal.', 'tickettransfer') . "</div>";
 echo "</div>";
 
 echo "</div>"; // row
@@ -106,7 +106,7 @@ Dropdown::show('NotificationTemplate', [
     'emptylabel'          => '-----',
     'entity_restrict'     => 0,
 ]);
-echo "<div class='form-text'>" . __('E-mail envoyé aux destinataires lors d un transfert. Modifiable dans Configuration > Notifications > Gabarits de notifications.', 'tickettransfer') . "</div>";
+echo "<div class='form-text'>" . __('E-mail envoyé aux destinataires lors d’un transfert. Modifiable dans Configuration > Notifications > Gabarits de notifications.', 'tickettransfer') . "</div>";
 echo "</div>";
 echo "</div>"; // row
 

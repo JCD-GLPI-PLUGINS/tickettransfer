@@ -2,6 +2,18 @@
 
 ## 1.2.2 — 2026-11-05
 
+### Republication du 08/11/2026 (même numéro de version)
+
+Copier les fichiers suffit : pas de « Mettre à jour » à lancer.
+
+- **Accès** : la fenêtre de transfert refuse un ticket que l'utilisateur ne peut pas consulter (le droit de
+  modifier les entités l'ouvrait sur n'importe quel ticket, même hors de ses entités).
+- **Textes accentués** : fenêtre, messages, préférences, configuration, objet du mail de secours et ligne
+  d'historique (« a transféré le ticket à »). La reprise des lignes d'historique reconnaît les deux textes.
+- Le lien du plugin (Configuration → Plugins) mène à sa documentation (il était vide).
+- **Documentation** : https://lrydark.github.io/tickettransfer/ (guides utilisateur, administrateur et développeur).
+- CI : les règles ci-dessus sont vérifiées sur un vrai GLPI (`.github/ci/test_regles.php`).
+
 **Après la mise à jour : cliquer « Mettre à jour » dans Configuration → Plugins.**
 
 - **Historique du ticket** : la ligne « X a transfere le ticket a : … » affiche « Transfert de ticket » dans la
