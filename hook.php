@@ -72,7 +72,7 @@ function plugin_tickettransfer_timeline_actions(array $params): void
         'width'         => 900,
         'height'        => 750,
         'dialog_class'  => 'modal-lg',
-        'title'         => __('Transferer ticket', 'tickettransfer'),
+        'title'         => __('Transférer ticket', 'tickettransfer'),
         'reloadonclose' => true,
         'display'       => false,
     ]);
@@ -188,7 +188,7 @@ function plugin_tickettransfer_timeline_actions(array $params): void
     CSS;
 
     $transferButtonId = 'tickettransfer_btn_' . $ticketId;
-    $transferLabel = Html::entities_deep(__('Transferer ticket', 'tickettransfer'));
+    $transferLabel = Html::entities_deep(__('Transférer ticket', 'tickettransfer'));
     echo "<style id='tickettransfer_modal_css'>{$modalCss}</style>";
     echo $transferModal;
     echo "<li class='tickettransfer-timeline-action'>";

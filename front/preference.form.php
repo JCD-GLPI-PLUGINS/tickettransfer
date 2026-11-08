@@ -13,9 +13,9 @@ if ($postedUserId <= 0 || $postedUserId !== $userId) {
 
 if (isset($_POST['update_prefs'])) {
     if (PluginTickettransferPreference::saveUserPreferences($userId, $_POST)) {
-        Session::addMessageAfterRedirect(__('Preferences mises a jour.', 'tickettransfer'), true, INFO);
+        Session::addMessageAfterRedirect(__('Préférences mises à jour.', 'tickettransfer'), true, INFO);
     } else {
-        Session::addMessageAfterRedirect(__('Echec de la mise a jour des preferences.', 'tickettransfer'), true, ERROR);
+        Session::addMessageAfterRedirect(__('Échec de la mise à jour des préférences.', 'tickettransfer'), true, ERROR);
     }
 }
 

@@ -15,6 +15,9 @@ class PluginTickettransferTransfer extends CommonDBTM
     /** Texte des lignes d'historique écrites avant la 1.1.3 (simples messages), repris par la migration. */
     public const LEGACY_HISTORY_PATTERN = '% a transfere le ticket a : %';
 
+    /** Même texte, accentué (depuis le 08/11/2026) : une ligne redevenue simple message à la désinstallation. */
+    public const HISTORY_PATTERN = '% a transféré le ticket à : %';
+
     public static function getTypeName($nb = 0)
     {
         return __('Transfert de ticket', 'tickettransfer');

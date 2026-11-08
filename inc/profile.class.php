@@ -74,8 +74,8 @@ class PluginTickettransferProfile extends Profile
                 'label'    => __('Transfert de ticket', 'tickettransfer'),
                 'field'    => self::$rightname,
                 'rights'   => [
-                    self::RIGHT_TRANSFER    => __('Transferer un ticket', 'tickettransfer'),
-                    self::RIGHT_PREFERENCES => __('Gerer la configuration depuis les preferences', 'tickettransfer'),
+                    self::RIGHT_TRANSFER    => __('Transférer un ticket', 'tickettransfer'),
+                    self::RIGHT_PREFERENCES => __('Gérer la configuration depuis les préférences', 'tickettransfer'),
                 ],
             ],
         ];
@@ -103,8 +103,8 @@ class PluginTickettransferProfile extends Profile
                 'label'    => self::getTypeName(2),
                 'field'    => self::RIGHTNAME,
                 'rights'   => [
-                    self::RIGHT_TRANSFER    => __('Transferer un ticket', 'tickettransfer'),
-                    self::RIGHT_PREFERENCES => __('Gerer la configuration depuis les preferences', 'tickettransfer'),
+                    self::RIGHT_TRANSFER    => __('Transférer un ticket', 'tickettransfer'),
+                    self::RIGHT_PREFERENCES => __('Gérer la configuration depuis les préférences', 'tickettransfer'),
                 ],
             ],
         ];

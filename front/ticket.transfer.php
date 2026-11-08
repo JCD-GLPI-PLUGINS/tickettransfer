@@ -28,7 +28,7 @@ if (Session::haveRight(Entity::$rightname, UPDATE)) {
     $canedit = true;
 }
 
-if (!$canedit) {
+if (!$canedit || !$ticket->canViewItem()) {
     Html::displayRightError();
 }
 
@@ -94,7 +94,7 @@ if (isset($_POST['transfer'])) {
     $selectedGroups = array_values(array_unique(array_filter($selectedGroups)));
 
     if (empty($selectedUsers) && empty($selectedGroups)) {
-        $errors[] = __('Veuillez selectionner au moins un utilisateur ou un groupe.', 'tickettransfer');
+        $errors[] = __('Veuillez sélectionner au moins un utilisateur ou un groupe.', 'tickettransfer');
     }
 
     $emailSet = [];          // lowercase email => email (dedupe)
@@ -157,7 +157,7 @@ if (isset($_POST['transfer'])) {
     $recipients = array_values($emailSet);
 
     if (!empty($invalidUsers)) {
-        $errors[] = __('Certains utilisateurs selectionnes sont invalides.', 'tickettransfer');
+        $errors[] = __('Certains utilisateurs sélectionnés sont invalides.', 'tickettransfer');
     }
     if (!empty($missingEmails)) {
         $errors[] = sprintf(
@@ -166,11 +166,11 @@ if (isset($_POST['transfer'])) {
         );
     }
     if (empty($recipients)) {
-        $errors[] = __('Aucune adresse email de destinataire trouvee.', 'tickettransfer');
+        $errors[] = __('Aucune adresse email de destinataire trouvée.', 'tickettransfer');
     }
 
     if ($assignOnTransfer && !$ticket->canAssign()) {
-        $errors[] = __('Vous n avez pas le droit d attribuer ce ticket.', 'tickettransfer');
+        $errors[] = __('Vous n’avez pas le droit d’attribuer ce ticket.', 'tickettransfer');
     }
 
     if (empty($errors)) {
@@ -301,16 +301,16 @@ if (isset($_POST['transfer'])) {
 
         // Built-in fallback when no template/translation is configured.
         if ($subject === '') {
-            $subject = sprintf('[GLPI] %s #%d', __('Ticket transfere', 'tickettransfer'), $ticketId);
+            $subject = sprintf('[GLPI] %s #%d', __('Ticket transféré', 'tickettransfer'), $ticketId);
         }
         if ($bodyText === '' && $bodyHtml === '') {
             $textLines = [
-                sprintf(__('Ticket #%d transfere par %s', 'tickettransfer'), $ticketId, $senderName),
+                sprintf(__('Ticket #%d transféré par %s', 'tickettransfer'), $ticketId, $senderName),
                 sprintf(__('Titre : %s', 'tickettransfer'), $ticket->getName()),
                 sprintf(__('Lien : %s', 'tickettransfer'), $ticketUrl),
             ];
             $htmlLines = [
-                sprintf(__('Ticket #%d transfere par %s', 'tickettransfer'), $ticketId, $htmlTags['##transfer.author##']),
+                sprintf(__('Ticket #%d transféré par %s', 'tickettransfer'), $ticketId, $htmlTags['##transfer.author##']),
                 sprintf(__('Titre : %s', 'tickettransfer'), $htmlTags['##ticket.title##']),
                 sprintf(__('Lien : %s', 'tickettransfer'), "<a href=\"{$htmlTags['##ticket.url##']}\">{$htmlTags['##ticket.url##']}</a>"),
             ];
@@ -350,23 +350,23 @@ if (isset($_POST['transfer'])) {
         // n'a pu partir ni être mis en file.
         if ($result['sent'] > 0 || $result['pending'] !== []) {
             $historyMessage = sprintf(
-                __('%1$s a transfere le ticket a : %2$s', 'tickettransfer'),
+                __('%1$s a transféré le ticket à : %2$s', 'tickettransfer'),
                 $senderName,
                 implode(', ', $recipientNames)
             );
             // Ligne « Transfert de ticket » de l'historique ; le commentaire du mail s'affiche au survol de sa bulle (i).
             PluginTickettransferTransfer::addToHistory($ticketId, $historyMessage, $transferComment);
 
-            Session::addMessageAfterRedirect(__('Ticket transfere.', 'tickettransfer'), true, INFO);
+            Session::addMessageAfterRedirect(__('Ticket transféré.', 'tickettransfer'), true, INFO);
             Html::redirect($baseUrl);
         } else {
-            $errors[] = __('Echec de l envoi de l email.', 'tickettransfer');
+            $errors[] = __('Échec de l’envoi de l’email.', 'tickettransfer');
         }
     }
 }
 
 Html::header(
-    __('Transferer ticket', 'tickettransfer'),
+    __('Transférer ticket', 'tickettransfer'),
     $_SERVER['PHP_SELF'],
     'plugins',
     'tickettransfer',
@@ -419,7 +419,7 @@ echo "<label class='form-label mb-1' for='tickettransfer_targets'>" . __('Destin
 echo "<select id='tickettransfer_targets' name='transfer_targets[]' multiple class='form-select' style='width:100%'>";
 echo $selectedOptions;
 echo "</select>";
-echo "<div class='form-text'>" . __('Pour un groupe, le transfert sera envoye a tous ses utilisateurs.', 'tickettransfer') . "</div>";
+echo "<div class='form-text'>" . __('Pour un groupe, le transfert sera envoyé à tous ses utilisateurs.', 'tickettransfer') . "</div>";
 echo "</div>";
 
 echo "<div class='mb-3'>";
@@ -427,7 +427,7 @@ echo "<div class='form-check'>";
 echo "<input class='form-check-input' type='checkbox' id='tickettransfer_assign_on_transfer' name='assign_on_transfer' value='1'"
     . ($assignOnTransfer ? ' checked' : '') . ">";
 echo "<label class='form-check-label' for='tickettransfer_assign_on_transfer'>"
-    . __('Associer les utilisateurs transferes dans "Attribue a"', 'tickettransfer') . "</label>";
+    . __('Associer les utilisateurs transférés dans "Attribué à"', 'tickettransfer') . "</label>";
 echo "</div>";
 echo "</div>";
 
@@ -436,23 +436,23 @@ echo "<div class='form-check'>";
 echo "<input class='form-check-input' type='checkbox' id='tickettransfer_replace_on_transfer' name='replace_on_transfer' value='1'"
     . ($replaceOnTransfer ? ' checked' : '') . (!$assignOnTransfer ? ' disabled' : '') . ">";
 echo "<label class='form-check-label' for='tickettransfer_replace_on_transfer'>"
-    . __('Remplacer les utilisateurs deja attribues', 'tickettransfer') . "</label>";
+    . __('Remplacer les utilisateurs déjà attribués', 'tickettransfer') . "</label>";
 echo "</div>";
 echo "</div>";
 
 echo "<div class='alert alert-info mb-3' id='tickettransfer_transfer_info'>";
 if (!$assignOnTransfer) {
-    echo Html::entities_deep(__('Les utilisateurs transferes ne seront pas associes dans "Attribue a".', 'tickettransfer'));
+    echo Html::entities_deep(__('Les utilisateurs transférés ne seront pas associés dans "Attribué à".', 'tickettransfer'));
 } elseif ($replaceOnTransfer) {
-    echo Html::entities_deep(__('Les utilisateurs transferes remplaceront les assignes existants.', 'tickettransfer'));
+    echo Html::entities_deep(__('Les utilisateurs transférés remplaceront les assignés existants.', 'tickettransfer'));
 } else {
-    echo Html::entities_deep(__('Les utilisateurs transferes seront ajoutes aux assignes existants.', 'tickettransfer'));
+    echo Html::entities_deep(__('Les utilisateurs transférés seront ajoutés aux assignés existants.', 'tickettransfer'));
 }
 echo "</div>";
 
 if ($allowModalStatusOverride) {
     echo "<div class='mb-3'>";
-    echo "<label class='form-label mb-1' for='dropdown_transfer_status'>" . __('Statut du ticket apres transfert', 'tickettransfer') . "</label>";
+    echo "<label class='form-label mb-1' for='dropdown_transfer_status'>" . __('Statut du ticket après transfert', 'tickettransfer') . "</label>";
     Ticket::dropdownStatus([
         'name'  => 'transfer_status',
         'value' => $transferStatus,
@@ -467,15 +467,15 @@ echo "<textarea class='form-control' id='tickettransfer_transfer_comment' name='
 echo "</div>";
 
 echo "<div class='text-end'>";
-echo Html::submit(__('Transferer', 'tickettransfer'), ['name' => 'transfer', 'class' => 'btn btn-primary']);
+echo Html::submit(__('Transférer', 'tickettransfer'), ['name' => 'transfer', 'class' => 'btn btn-primary']);
 echo "</div>";
 echo "</form>";
 
 echo "</div></div>";
 
-$infoNoAssign = json_encode(__('Les utilisateurs transferes ne seront pas associes dans "Attribue a".', 'tickettransfer'));
-$infoReplace = json_encode(__('Les utilisateurs transferes remplaceront les assignes existants.', 'tickettransfer'));
-$infoAppend = json_encode(__('Les utilisateurs transferes seront ajoutes aux assignes existants.', 'tickettransfer'));
+$infoNoAssign = json_encode(__('Les utilisateurs transférés ne seront pas associés dans "Attribué à".', 'tickettransfer'));
+$infoReplace = json_encode(__('Les utilisateurs transférés remplaceront les assignés existants.', 'tickettransfer'));
+$infoAppend = json_encode(__('Les utilisateurs transférés seront ajoutés aux assignés existants.', 'tickettransfer'));
 $js = <<<JS
 (function() {
     var assign = document.getElementById('tickettransfer_assign_on_transfer');

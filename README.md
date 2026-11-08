@@ -1,57 +1,53 @@
-# Transfert de ticket (tickettransfer)
+# Transfert de ticket
 
-Plugin GLPI 11 autonome permettant de transférer un ticket par email à un ou
-plusieurs utilisateurs et/ou groupes, depuis la timeline du ticket.
+[![Documentation](https://img.shields.io/badge/documentation-en%20ligne-1f6feb?style=for-the-badge)](https://lrydark.github.io/tickettransfer/) ![GLPI](https://img.shields.io/badge/GLPI-11%20%7C%2012-0e8a16) ![Licence](https://img.shields.io/badge/licence-GPL%20v3-6e7781)
 
-Aucune dépendance à d'autres plugins (utilise uniquement le cœur GLPI).
+> 📖 **Documentation complète : [lrydark.github.io/tickettransfer](https://lrydark.github.io/tickettransfer/)**
+>
+> Guide utilisateur pas à pas, guide administrateur et documentation développeur, avec des captures.
 
-## Fonctionnalités
+Transfert de ticket (*tickettransfer*) est un plugin pour GLPI qui ajoute au ticket un bouton **Transférer** : il envoie le ticket par mail à un ou plusieurs **utilisateurs** ou **groupes**, avec un commentaire, et peut au passage les **attribuer** au ticket et en **changer le statut**. Le transfert est tracé dans l'historique du ticket.
 
-- Bouton **Transférer ticket** dans la timeline du ticket (modal).
-- Sélecteur unique combiné **utilisateurs + groupes** (recherche AJAX, email
-  affiché au survol des utilisateurs). Un groupe envoie le mail à tous ses
-  membres actifs.
-- Option d'association des destinataires dans « Attribué à » (ajout ou
-  remplacement), groupes inclus.
-- Commentaire libre joint à l'email.
-- Trace dans l'historique du ticket : « X a transféré le ticket à : … », colonne
-  « Champ » = « Transfert de ticket », avec une bulle (i) qui montre au survol le
-  commentaire envoyé dans le mail (v1.1.3).
-- Modification optionnelle du statut du ticket après transfert.
-- Fenêtre modale responsive (v1.1.0) : large et centrée sur ordinateur, panneau
-  pleine largeur ancré en bas de l'écran sur téléphone, comme les modals des
-  plugins RP et Gestion.
+![La fenêtre de transfert](https://lrydark.github.io/tickettransfer/images/fenetre.png)
 
-## Réglages du statut
+## Ce que fait le plugin
 
-Combinaison config globale (admin) / préférence utilisateur :
+- **Bouton Transférer** dans la barre d'actions du ticket, fenêtre adaptée au téléphone.
+- **Destinataires mêlés** : utilisateurs et groupes dans une même liste ; un groupe écrit à tous ses membres.
+- **Attribution** des destinataires au ticket, en ajout ou en remplacement.
+- **Statut après transfert** : réglage général, préférence de chacun, ou choix dans la fenêtre.
+- **Mail par gabarit GLPI** modifiable, envoyé par la file des notifications (réessayé en cas d'échec).
+- **Historique** : ligne « Transfert de ticket », commentaire en bulle au survol.
 
-| Config globale | Préférence | Résultat |
-|---|---|---|
-| OFF | OFF | Statut inchangé |
-| ON  | OFF | Statut = valeur config |
-| OFF | ON  | Statut = valeur préférence |
-| ON  | ON  | Statut = valeur préférence (choix utilisateur prioritaire) |
+## Versions
 
-Deux autorisations admin :
-- **Autoriser la modification dans les préférences** : si OFF, masqué et ignoré.
-- **Autoriser la modification depuis le modal** : si OFF, pas de liste
-  déroulante dans le modal (le statut change quand même selon la valeur
-  effective).
+| GLPI | Branche | Version du plugin | Téléchargement |
+|---|---|---|---|
+| 12.0.x | [`GLPI_12`](https://github.com/LRYDark/tickettransfer/tree/GLPI_12) | 1.2.2 | [tickettransfer-1.2.2_glpi12](https://github.com/LRYDark/tickettransfer/releases/tag/tickettransfer-1.2.2_glpi12) |
+| 11.0.x | [`GLPI_11`](https://github.com/LRYDark/tickettransfer/tree/GLPI_11) | 1.1.3 | [tickettransfer-1.1.3_glpi11](https://github.com/LRYDark/tickettransfer/releases/tag/tickettransfer-1.1.3_glpi11) |
 
-## Droits (profil)
+Prenez la version qui correspond à votre GLPI : une version prévue pour une série de GLPI ne s'installe pas sur une autre.
 
-Droit `plugin_tickettransfer` :
-- **Transférer un ticket** : accès au bouton/modal de transfert.
-- **Gérer la configuration depuis les préférences** : accès à l'onglet
-  « Transfert de ticket » dans les préférences utilisateur.
+## Prérequis
 
-La page de configuration globale du plugin (onglet de Configuration > Générale)
-est réservée aux super-admins (droit cœur `config`), pas un droit de profil.
+- GLPI : la série indiquée dans le tableau des versions, avec la version de PHP qu'elle demande.
+- L'envoi des mails de GLPI configuré. Aucun autre plugin n'est nécessaire.
 
-## Tables
+## Installation
 
-- `glpi_plugin_tickettransfer_configs`
-- `glpi_plugin_tickettransfer_preferences`
-- `glpi_plugin_tickettransfer_transfers` (un enregistrement par transfert, avec
-  son commentaire ; la ligne d'historique y renvoie par `glpi_logs.new_id`)
+1. Téléchargez l'archive de la version qui correspond à votre GLPI (tableau ci-dessus).
+2. Décompressez-la dans le dossier `plugins` de GLPI : le dossier doit s'appeler `tickettransfer`.
+3. Dans GLPI, ouvrez **Configuration > Plugins**, cliquez sur **Installer**, puis sur **Activer**.
+
+Pour une mise à jour, les droits et les réglages, suivez le [guide administrateur](https://lrydark.github.io/tickettransfer/administrateur/).
+
+## Documentation
+
+- [Guide utilisateur](https://lrydark.github.io/tickettransfer/utilisateur/) : transférer un ticket, préférences
+- [Guide administrateur](https://lrydark.github.io/tickettransfer/administrateur/) : installation, droits, statut après transfert, gabarit du mail, dépannage
+- [Documentation développeur](https://lrydark.github.io/tickettransfer/developpeur/) : architecture, données, tests
+- [Journal des modifications](CHANGELOG.md)
+
+## Licence
+
+Distribué sous licence GNU GPL v3. © JCD Groupe — Joris Reinert.

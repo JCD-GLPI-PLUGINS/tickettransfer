@@ -50,7 +50,7 @@ function plugin_version_tickettransfer()
         'version'      => PLUGIN_TICKETTRANSFER_VERSION,
         'author'       => 'REINERT Joris',
         'license'      => 'GPLv3',
-        'homepage'     => '',
+        'homepage'     => 'https://lrydark.github.io/tickettransfer/',
         'requirements' => [
             'glpi' => [
                 'min' => PLUGIN_TICKETTRANSFER_MIN_GLPI,
