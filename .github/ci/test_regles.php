@@ -68,7 +68,7 @@ foreach (["'Ticket transfere", "'Veuillez selectionner", "Vous n avez pas", "'Ec
     $check("textes : plus de « " . trim($typo, "'") . " »", !str_contains($texts, $typo));
 }
 $check('setup : lien vers la documentation',
-    str_contains((string) file_get_contents("$plugin/setup.php"), "'homepage'     => 'https://lrydark.github.io/tickettransfer/'"));
+    str_contains((string) file_get_contents("$plugin/setup.php"), "'homepage'     => 'https://glpi-jcd.github.io/tickettransfer/'"));
 
 echo $failures === 0 ? "\nToutes les règles sont respectées.\n" : "\n$failures règle(s) en échec.\n";
 exit($failures === 0 ? 0 : 1);
