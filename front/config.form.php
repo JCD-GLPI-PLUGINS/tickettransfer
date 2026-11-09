@@ -137,7 +137,7 @@ echo "<button type='button' id='tickettransfer-tags-toggle' class='btn btn-link 
 echo "<div id='tickettransfer-tags-wrap' style='display:none;' class='mt-2'>";
 echo "<table class='table table-sm align-middle mb-0'><tbody>";
 foreach ($tags as $tag => $label) {
-    echo "<tr><td style='width:230px;'><code>" . Html::entities_deep($tag) . "</code></td><td>" . Html::entities_deep($label) . "</td></tr>";
+    echo "<tr><td style='width:230px;'><code>" . htmlescape($tag) . "</code></td><td>" . htmlescape($label) . "</td></tr>";
 }
 echo "</tbody></table>";
 echo "</div>";

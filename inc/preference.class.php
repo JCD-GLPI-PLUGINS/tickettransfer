@@ -163,7 +163,7 @@ class PluginTickettransferPreference extends CommonDBTM
 
         $formAction = $CFG_GLPI['root_doc'] . '/plugins/tickettransfer/front/preference.form.php';
 
-        echo "<form method='post' action='" . Html::cleanInputText($formAction) . "' class='mb-3'>";
+        echo "<form method='post' action='" . htmlescape($formAction) . "' class='mb-3'>";
         echo Html::hidden('_glpi_csrf_token', ['value' => Session::getNewCSRFToken(true)]);
         echo Html::hidden('users_id', ['value' => $userId]);
 

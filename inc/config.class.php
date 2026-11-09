@@ -73,7 +73,7 @@ class PluginTickettransferConfig extends CommonDBTM
             if (Session::haveRight('config', UPDATE)) {
                 self::showConfigPage();
             } else {
-                Html::displayRightError();
+                throw new \Glpi\Exception\Http\AccessDeniedHttpException();
             }
         }
         return true;
