@@ -23,8 +23,8 @@ Transfert de ticket (*tickettransfer*) est un plugin pour GLPI qui ajoute au tic
 
 | GLPI | Branche | Version du plugin | Téléchargement |
 |---|---|---|---|
-| 12.0.x | [`GLPI_12`](https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/tickettransfer/src/branch/GLPI_12) | 1.2.2 | [tickettransfer-1.2.2_glpi12](https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/tickettransfer/releases/tag/tickettransfer-1.2.2_glpi12) |
-| 11.0.x | [`GLPI_11`](https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/tickettransfer/src/branch/GLPI_11) | 1.1.3 | [tickettransfer-1.1.3_glpi11](https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/tickettransfer/releases/tag/tickettransfer-1.1.3_glpi11) |
+| 12.0.x | `GLPI_12` | 1.2.2 | `tickettransfer-1.2.2_glpi12` |
+| 11.0.x | `GLPI_11` | 1.1.3 | `tickettransfer-1.1.3_glpi11` |
 
 Prenez la version qui correspond à votre GLPI : une version prévue pour une série de GLPI ne s'installe pas sur une autre.
 
