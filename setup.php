@@ -48,7 +48,7 @@ function plugin_version_tickettransfer()
         'name'         => __('Transfert de ticket', 'tickettransfer'),
         'version'      => PLUGIN_TICKETTRANSFER_VERSION,
         'author'       => 'REINERT Joris',
-        'license'      => 'GPLv3',
+        'license'      => 'GPLv3+',
         'homepage'     => 'https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/tickettransfer/src/branch/GLPI_12/docs/index.md',
         'requirements' => [
             'glpi' => [

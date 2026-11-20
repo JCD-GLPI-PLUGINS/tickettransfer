@@ -2,6 +2,8 @@
 
 ## 1.1.3 — 2026-11-20
 
+Licence (20/11/2026) : GNU GPL v3 ou ultérieure, la même pour tous les plugins ; texte complet dans `LICENSE`.
+
 **Numéro commun avec GLPI 11.** La version pour GLPI 12 porte désormais le même numéro que celle pour GLPI 11 : **1.1.3** (elle s'appelait 1.2.2). Seule l'étiquette dit la série : `tickettransfer-1.1.3_glpi11` et `tickettransfer-1.1.3_glpi12`.
 
 Depuis la 1.2.2 : liens vers la documentation sur le Forgejo de JCD.
