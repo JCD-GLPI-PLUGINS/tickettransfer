@@ -22,4 +22,4 @@ Pour qui reprend le code du plugin. Clé technique : `tickettransfer` (dossier, 
 | `GLPI_11` | 11.0.x | 1.1.x | Branche par défaut ; ce site est publié depuis son dossier `docs/`. Jeton CSRF, `Html::entities_deep()`. |
 | `GLPI_12` | 12.0.x | 1.2.x | Propriétés typées, pas de jeton CSRF (contrôle d'origine du noyau), `htmlescape()`, exceptions HTTP. |
 
-Toute correction se fait sur les **deux** branches. Releases : `tickettransfer-x.y.z_glpi11` ou `_glpi12`.
+Toute correction se fait sur les **deux** branches. Releases : `tickettransfer-x.y.z_glpi11` et `_glpi12`, même numéro sur les deux branches.
