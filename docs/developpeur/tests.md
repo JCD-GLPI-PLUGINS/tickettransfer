@@ -39,4 +39,4 @@ mail en file, ligne d'historique et sa bulle.
 
 1. Monter `PLUGIN_TICKETTRANSFER_VERSION` dans `setup.php` et écrire la section du `CHANGELOG.md`.
 2. Si la base change : compléter `sql/install.php` sans recréer les tables.
-3. Pousser, attendre la CI verte, créer la release (`tickettransfer-x.y.z_glpi11` ou `_glpi12`).
+3. Pousser, attendre la CI verte, créer la release (`tickettransfer-x.y.z_glpi11` et `_glpi12`, même numéro sur les deux branches).

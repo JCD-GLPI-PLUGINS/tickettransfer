@@ -2,6 +2,10 @@
 
 ## 1.1.3 — 2026-11-05
 
+### Republication du 20/11/2026 (même numéro de version)
+
+La version pour GLPI 12 porte désormais le même numéro que celle pour GLPI 11 : **1.1.3** (elle s'appelait 1.2.2). Seule l'étiquette dit la série : `tickettransfer-1.1.3_glpi11` et `tickettransfer-1.1.3_glpi12`. Depuis la première publication de la 1.1.3 : liens vers la documentation sur le Forgejo de JCD. Aucun changement de base.
+
 ### Republication du 08/11/2026 (même numéro de version)
 
 Copier les fichiers suffit : pas de « Mettre à jour » à lancer.

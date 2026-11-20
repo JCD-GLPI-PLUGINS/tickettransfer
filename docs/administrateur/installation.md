@@ -39,7 +39,7 @@ L'installation crée :
 En ligne de commande : `php bin/console plugin:install tickettransfer --force`, puis
 `php bin/console plugin:activate tickettransfer` (en tant qu'utilisateur du serveur web).
 
-Les réglages, les préférences et le gabarit (s'il a été modifié) sont conservés. La mise à jour vers 1.1.3 / 1.2.2 a
+Les réglages, les préférences et le gabarit (s'il a été modifié) sont conservés. La mise à jour vers 1.1.3 (1.2.2 dans l'ancienne numérotation de GLPI 12) a
 rangé les anciennes lignes d'historique sous *Transfert de ticket*.
 
 ## Désinstaller
