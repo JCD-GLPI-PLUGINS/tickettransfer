@@ -23,6 +23,10 @@ droit de modifier les **entités** le voit sur tous les tickets qu'il peut consu
 **Configuration → Générale → onglet Transfert de ticket**, ou **Configuration → Plugins → Transfert de ticket**. Il
 faut le droit *Configuration : mettre à jour* ; GLPI 12 redemande en plus votre mot de passe (*Zone sensible*).
 
+Les cases de la carte **Transfert de ticket** contrôlent le statut et les possibilités de modification. Le gabarit d’e-mail figure dans sa propre carte. Le bouton **Sauvegarder** est en bas à droite.
+
+![Les réglages généraux de Transfert de ticket](../images/admin_config.png)
+
 | Réglage | Effet |
 |---|---|
 | **Modifier le statut du ticket après transfert (valeur par défaut globale)** et **Statut par défaut après transfert** | Le statut que prend le ticket après un transfert, pour tout le monde. |

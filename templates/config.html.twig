@@ -1,0 +1,69 @@
+{% import 'components/form/fields_macros.html.twig' as fields %}
+
+<div class="container-fluid">
+   <form name="tickettransfer_config" method="post" action="{{ action }}">
+      {{ fields.hiddenField('_glpi_csrf_token', csrf_token) }}
+      {{ fields.hiddenField('id', id) }}
+
+      <div class="card mb-3">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-arrows-exchange me-2" aria-hidden="true"></i>{{ __('Transfert de ticket', 'tickettransfer') }}</h3>
+         </div>
+         <div class="card-body">
+            <div class="row">
+               {{ fields.checkboxField('change_status_on_transfer', change_status ? 1 : 0, __('Modifier le statut après transfert', 'tickettransfer'), {
+                  id: 'tickettransfer_config_change_status',
+                  helper: __('Active le statut par défaut lors d’un transfert.', 'tickettransfer'),
+               }) }}
+               {% set status_rand = random() %}
+               {% set status_dropdown %}
+                  {% do call('Ticket::dropdownStatus', [{name: 'transfer_status', value: transfer_status, rand: status_rand}]) %}
+               {% endset %}
+               {{ fields.field('transfer_status', status_dropdown, __('Statut par défaut après transfert', 'tickettransfer'), {
+                  id: 'dropdown_transfer_status' ~ status_rand,
+                  container_id: 'tickettransfer_config_transfer_status_value',
+                  add_field_attribs: {id: 'tickettransfer_config_transfer_status_wrap'},
+               }) }}
+               {{ fields.checkboxField('allow_pref_status', allow_pref ? 1 : 0, __('Autoriser la modification dans les préférences utilisateur', 'tickettransfer'), {
+                  id: 'tickettransfer_config_allow_pref',
+                  helper: __('Affiche le choix de statut dans les préférences utilisateur.', 'tickettransfer'),
+               }) }}
+               {{ fields.checkboxField('allow_modal_status', allow_modal ? 1 : 0, __('Autoriser la modification depuis le modal de transfert', 'tickettransfer'), {
+                  id: 'tickettransfer_config_allow_modal',
+                  helper: __('Affiche le choix de statut dans la fenêtre de transfert.', 'tickettransfer'),
+               }) }}
+            </div>
+         </div>
+      </div>
+
+      <div class="card mb-3">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-mail me-2" aria-hidden="true"></i>{{ __('Gabarit de notification (e-mail de transfert)', 'tickettransfer') }}</h3>
+         </div>
+         <div class="card-body">
+            <div class="row">
+               {{ fields.dropdownField('NotificationTemplate', 'notificationtemplates_id', notification_template, __('Modèle de notification', 'tickettransfer'), {
+                  display_emptychoice: 1, emptylabel: '-----', entity_restrict: 0,
+                  helper: __('Gabarit de l’e-mail envoyé aux destinataires lors d’un transfert.', 'tickettransfer'),
+               }) }}
+            </div>
+            <button type="button" id="tickettransfer-tags-toggle" class="btn btn-outline-secondary mt-2">
+               <span id="tickettransfer-tags-icon" aria-hidden="true">&uarr;</span> {{ __('Balises prises en charge', 'tickettransfer') }}
+            </button>
+            <div id="tickettransfer-tags-wrap" style="display:none" class="table-responsive mt-2">
+               <table class="table table-sm align-middle mb-0"><tbody>
+                  {% for tag, label in tags %}
+                     <tr><td><code>{{ tag }}</code></td><td>{{ label }}</td></tr>
+                  {% endfor %}
+               </tbody></table>
+            </div>
+         </div>
+      </div>
+
+      <div class="d-flex flex-row-reverse gap-2 mb-3">
+         <button type="submit" name="update" value="1" class="btn btn-primary">
+            <i class="ti ti-device-floppy" aria-hidden="true"></i><span>{{ _x('button', 'Save') }}</span>
+         </button>
+      </div>
+   </form>
+</div>

@@ -1,5 +1,11 @@
 # Journal des changements
 
+## 1.1.4 — 2026-12-10
+
+Les options de statut et le gabarit de notification sont présentés dans deux cartes, avec les champs natifs de GLPI.
+
+Copier le dossier de la version prévue pour votre GLPI, puis choisir « Mettre à jour » et « Activer » dans **Configuration → Plugins**.
+
 ## 1.1.3 — 2026-11-05
 
 Licence (20/11/2026) : GNU GPL v3 ou ultérieure, la même pour tous les plugins ; texte complet dans `LICENSE`.
