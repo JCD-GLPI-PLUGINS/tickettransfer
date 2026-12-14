@@ -27,7 +27,7 @@ Copier les fichiers suffit : pas de « Mettre à jour » à lancer.
 - **Textes accentués** : fenêtre, messages, préférences, configuration, objet du mail de secours et ligne
   d'historique (« a transféré le ticket à »). La reprise des lignes d'historique reconnaît les deux textes.
 - Le lien du plugin (Configuration → Plugins) mène à sa documentation (il était vide).
-- **Documentation** : https://glpi-jcd.github.io/tickettransfer/ (guides utilisateur, administrateur et développeur).
+- **Documentation** : https://jcd-glpi-plugins.github.io/tickettransfer/ (guides utilisateur, administrateur et développeur).
 - CI : les règles ci-dessus sont vérifiées sur un vrai GLPI (`.github/ci/test_regles.php`).
 
 **Après la mise à jour : cliquer « Mettre à jour » dans Configuration → Plugins.**
