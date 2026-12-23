@@ -11,7 +11,7 @@ nav_order: 1
 | Composant | GLPI 11 (branche `GLPI_11`) | GLPI 12 (branche `GLPI_12`) |
 |---|---|---|
 | GLPI | 11.0.x | 12.0.x |
-| Version du plugin | 1.1.x | 1.2.x |
+| Version du plugin | 1.1.x | 1.1.x (même numéro que pour GLPI 11) |
 | PHP | 8.2 ou plus | 8.3 ou plus |
 | Mails | Envoi des mails de GLPI configuré (**Configuration → Notifications**) | idem |
 
@@ -39,7 +39,8 @@ L'installation crée :
 En ligne de commande : `php bin/console plugin:install tickettransfer --force`, puis
 `php bin/console plugin:activate tickettransfer` (en tant qu'utilisateur du serveur web).
 
-Les réglages, les préférences et le gabarit (s'il a été modifié) sont conservés. La mise à jour vers 1.1.3 (1.2.2 dans l'ancienne numérotation de GLPI 12) a
+Les réglages et les préférences sont conservés. Le gabarit du mail est gardé s'il a été modifié ; sinon il prend le
+texte de la nouvelle version (voir [Le mail](configuration.md#le-mail)). La mise à jour vers 1.1.3 (1.2.2 dans l'ancienne numérotation de GLPI 12) a
 rangé les anciennes lignes d'historique sous *Transfert de ticket*.
 
 ## Désinstaller

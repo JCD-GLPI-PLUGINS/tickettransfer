@@ -28,6 +28,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     }
 }
 
+// Carte « Modèles de mails », en bas de la page : son propre formulaire.
+if (PluginTickettransferMailtemplate::handlePost(PluginTickettransferConfig::mailDefs())) {
+    Html::back();
+}
+
 if (isset($_POST['update'])) {
     if (PluginTickettransferConfig::updateConfig($_POST)) {
         Session::addMessageAfterRedirect(__('Configuration mise à jour.', 'tickettransfer'), true, INFO);
@@ -72,6 +77,7 @@ $tags = [
     'tags' => $tags,
     'csrf_token' => $csrf_token,
 ]);
+echo "<div class='container-fluid'>" . PluginTickettransferMailtemplate::card(PluginTickettransferConfig::mailDefs(), $form_action) . '</div>';
 
 $toggleJs = <<<JS
 (function() {

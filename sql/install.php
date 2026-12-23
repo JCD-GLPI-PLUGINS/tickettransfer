@@ -143,8 +143,8 @@ SQL;
     }
 
     /**
-     * Create a default, editable email notification template and set it as the
-     * plugin default. Idempotent: an existing plugin template is reused.
+     * Modèle du mail de transfert : créé à l'installation et choisi dans les réglages s'il n'y en a aucun. À la mise à
+     * jour, un modèle encore dans le texte livré avant reçoit le texte actuel ; un modèle modifié est gardé.
      *
      * @return void
      */
@@ -153,140 +153,45 @@ SQL;
         global $DB;
 
         $configTable = 'glpi_plugin_tickettransfer_configs';
-        if (!$DB->tableExists($configTable) || !$DB->fieldExists($configTable, 'notificationtemplates_id')) {
+        if (!$DB->tableExists($configTable) || !$DB->fieldExists($configTable, 'notificationtemplates_id', false)) {
             return;
         }
 
-        $marker = 'Created by the plugin tickettransfer';
-
-        // Reuse the plugin template if it already exists, otherwise create it.
-        $existing = $DB->request([
-            'SELECT' => 'id',
-            'FROM'   => 'glpi_notificationtemplates',
-            'WHERE'  => ['comment' => $marker],
-            'LIMIT'  => 1,
-        ])->current();
-
-        if (is_array($existing) && !empty($existing['id'])) {
-            $templateId = (int) $existing['id'];
-        } else {
-            $DB->insert('glpi_notificationtemplates', [
-                'name'     => 'Transfert de ticket',
-                'itemtype' => 'Ticket',
-                'comment'  => $marker,
-                'css'      => '',
-            ]);
-            $templateId = (int) $DB->insertId();
+        $def = PluginTickettransferConfig::mailDefs()['transfer'];
+        $ids = PluginTickettransferConfig::mailTemplateIds();
+        if ($ids === []) {
+            $id = PluginTickettransferMailtemplate::create('Transfert de ticket', 'Ticket', PluginTickettransferConfig::MAIL_TEMPLATE_COMMENT, $def);
+            if ($id <= 0) {
+                return;
+            }
+            $ids = [$id];
         }
 
-        if ($templateId <= 0) {
-            return;
-        }
-
-        // Ensure the template has its translation (idempotent).
-        $hasTranslation = $DB->request([
-            'SELECT' => 'id',
-            'FROM'   => 'glpi_notificationtemplatetranslations',
-            'WHERE'  => ['notificationtemplates_id' => $templateId],
-            'LIMIT'  => 1,
-        ])->current();
-        if (!is_array($hasTranslation) || empty($hasTranslation['id'])) {
+        // Modèle vidé de sa traduction : il reprend le texte du plugin.
+        if (PluginTickettransferMailtemplate::translation($ids[0]) === null) {
             $DB->insert('glpi_notificationtemplatetranslations', [
-                'notificationtemplates_id' => $templateId,
+                'notificationtemplates_id' => $ids[0],
                 'language'                 => '',
-                'subject'                  => self::getDefaultSubject(),
-                'content_text'             => self::getDefaultTextContent(),
-                'content_html'             => self::getDefaultHtmlContent(),
+                'subject'                  => $def['subject'],
+                'content_text'             => $def['text'],
+                'content_html'             => $def['html'],
             ]);
         }
 
-        // Associate by default when unset, or repair the bogus value (1).
         $config = $DB->request([
             'SELECT' => ['id', 'notificationtemplates_id'],
             'FROM'   => $configTable,
             'LIMIT'  => 1,
         ])->current();
+        $chosen = (int) ($config['notificationtemplates_id'] ?? 0);
 
-        if (is_array($config) && (int) ($config['notificationtemplates_id'] ?? 0) === 0) {
-            $DB->update(
-                $configTable,
-                ['notificationtemplates_id' => $templateId],
-                ['id' => (int) $config['id']]
-            );
+        foreach (array_unique(array_merge($ids, [$chosen])) as $id) {
+            PluginTickettransferMailtemplate::upgrade([['id' => $id] + $def]);
         }
-    }
 
-    /**
-     * Default mail subject (supports plugin tags).
-     */
-    public static function getDefaultSubject(): string
-    {
-        return '[GLPI] Ticket transféré ###ticket.id##';
-    }
-
-    /**
-     * Default plain-text body (supports plugin tags).
-     */
-    public static function getDefaultTextContent(): string
-    {
-        return "Bonjour,\n\n"
-            . "Le ticket ###ticket.id## vous a été transféré par ##transfer.author##.\n\n"
-            . "Titre : ##ticket.title##\n"
-            . "Lien  : ##ticket.url##\n\n"
-            . "Commentaire : ##transfer.comment##\n\n"
-            . "--\nE-mail envoyé automatiquement par GLPI lors du transfert d'un ticket.";
-    }
-
-    /**
-     * Default HTML body (supports plugin tags). Stored raw, editable in GLPI.
-     */
-    public static function getDefaultHtmlContent(): string
-    {
-        return <<<'HTML'
-<div style="background-color:#f4f6fb;padding:24px 0;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
-    <tr><td align="center">
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e3e8ef;">
-        <tr>
-          <td style="background-color:#2c6ecb;padding:20px 28px;color:#ffffff;font-size:20px;font-weight:600;">
-            Ticket transféré
-          </td>
-        </tr>
-        <tr>
-          <td style="padding:28px;color:#2d3748;font-size:15px;line-height:1.6;">
-            <p style="margin:0 0 16px;">Bonjour,</p>
-            <p style="margin:0 0 20px;">Le ticket suivant vous a été transféré par <strong>##transfer.author##</strong>.</p>
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background-color:#f7f9fc;border:1px solid #e3e8ef;border-radius:8px;margin-bottom:20px;">
-              <tr>
-                <td style="padding:12px 18px;border-bottom:1px solid #e3e8ef;font-size:13px;color:#64748b;width:140px;">N° du ticket</td>
-                <td style="padding:12px 18px;border-bottom:1px solid #e3e8ef;font-weight:600;">###ticket.id##</td>
-              </tr>
-              <tr>
-                <td style="padding:12px 18px;font-size:13px;color:#64748b;">Titre</td>
-                <td style="padding:12px 18px;font-weight:600;">##ticket.title##</td>
-              </tr>
-            </table>
-            <div style="border-left:4px solid #2c6ecb;background-color:#f0f6ff;padding:12px 16px;border-radius:0 6px 6px 0;margin-bottom:24px;">
-              <div style="font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#2c6ecb;margin-bottom:4px;">Commentaire</div>
-              <div style="color:#2d3748;">##transfer.comment##</div>
-            </div>
-            <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
-              <tr><td style="border-radius:6px;background-color:#2c6ecb;">
-                <a href="##ticket.url##" style="display:inline-block;padding:12px 26px;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;">Ouvrir le ticket</a>
-              </td></tr>
-            </table>
-          </td>
-        </tr>
-        <tr>
-          <td style="background-color:#f7f9fc;padding:18px 28px;border-top:1px solid #e3e8ef;color:#94a3b8;font-size:12px;">
-            E-mail envoyé automatiquement par GLPI lors du transfert d'un ticket.
-          </td>
-        </tr>
-      </table>
-    </td></tr>
-  </table>
-</div>
-HTML;
+        if (is_array($config) && ($chosen === 0 || countElementsInTable('glpi_notificationtemplates', ['id' => $chosen]) === 0)) {
+            $DB->update($configTable, ['notificationtemplates_id' => $ids[0]], ['id' => (int) $config['id']]);
+        }
     }
 
     /**
