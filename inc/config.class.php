@@ -5,6 +5,9 @@ class PluginTickettransferConfig extends CommonDBTM
     public static string $rightname = PluginTickettransferProfile::RIGHTNAME;
     private static $_instance = null;
 
+    /** Commentaire du modèle de mail créé par le plugin : c'est lui qui le désigne. */
+    public const MAIL_TEMPLATE_COMMENT = 'Created by the plugin tickettransfer';
+
     public static function getTypeName($nb = 0)
     {
         return __('Configuration du transfert de ticket', 'tickettransfer');
@@ -109,5 +112,73 @@ class PluginTickettransferConfig extends CommonDBTM
         }
 
         return (bool) $cfgItem->add($input + self::getDefaultConfig());
+    }
+
+    /** @return int[] numéros des modèles de mails créés par le plugin, le plus ancien d'abord */
+    public static function mailTemplateIds(): array
+    {
+        /** @var DBmysql $DB */
+        global $DB;
+
+        $ids = [];
+        foreach ($DB->request([
+            'SELECT' => 'id',
+            'FROM'   => 'glpi_notificationtemplates',
+            'WHERE'  => ['comment' => self::MAIL_TEMPLATE_COMMENT],
+            'ORDER'  => 'id ASC',
+        ]) as $row) {
+            $ids[] = (int) $row['id'];
+        }
+        return $ids;
+    }
+
+    /**
+     * Modèles de mails du plugin (description : voir PluginTickettransferMailtemplate). Le modèle suivi est celui des
+     * réglages s'il vient du plugin, sinon le premier créé.
+     */
+    public static function mailDefs(): array
+    {
+        $ids    = self::mailTemplateIds();
+        $chosen = (int) (self::getConfig()['notificationtemplates_id'] ?? 0);
+        $html   = PluginTickettransferMailtemplate::frame(
+            'Ticket transféré',
+            PluginTickettransferMailtemplate::p('Bonjour,')
+            . PluginTickettransferMailtemplate::p('<b>##transfer.author##</b> vous a transféré ce ticket.')
+            . PluginTickettransferMailtemplate::rows([
+                ['Ticket', '##ticket.id##'],
+                ['Titre', '##ticket.title##'],
+                ['Commentaire', '##transfer.comment##'],
+            ])
+            . PluginTickettransferMailtemplate::button('Ouvrir le ticket', '##ticket.url##')
+        );
+
+        return [
+            'transfer' => [
+                'id'       => in_array($chosen, $ids, true) ? $chosen : ($ids[0] ?? 0),
+                'label'    => 'Transfert de ticket',
+                'subject'  => '[GLPI] Ticket transféré ###ticket.id##',
+                'html'     => $html,
+                'text'     => "Bonjour,\n\n"
+                    . "Le ticket ###ticket.id## vous a été transféré par ##transfer.author##.\n\n"
+                    . "Titre : ##ticket.title##\n"
+                    . "Lien  : ##ticket.url##\n\n"
+                    . "Commentaire : ##transfer.comment##\n\n"
+                    . "--\nE-mail envoyé automatiquement par GLPI lors du transfert d'un ticket.",
+                // Texte livré de la 1.0.0 à la 1.1.4.
+                'previous' => ['3cc8183dfd9df0a408bb4602819e82ae784167ff'],
+            ],
+        ];
+    }
+
+    /**
+     * Balise sans valeur : retire la ligne (« libellé, valeur » d'un tableau en HTML, du texte sinon) où elle est la
+     * seule balise. Ailleurs, la balise reste en place.
+     */
+    public static function dropEmptyTag(string $content, string $tag, bool $html): string
+    {
+        $tag = preg_quote($tag, '~');
+        return preg_replace($html
+            ? '~<tr\b[^>]*>(?:(?!</?tr\b|##).)*</td>(?:(?!</?tr\b|##).)*+' . $tag . '(?:(?!</?tr\b|##).)*+</tr>~is'
+            : '~^(?:(?!##).)*+' . $tag . '(?:(?!##).)*+(?:\R+|\z)~m', '', $content) ?? $content;
     }
 }

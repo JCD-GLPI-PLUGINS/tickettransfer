@@ -263,11 +263,8 @@ if (isset($_POST['transfer'])) {
             }
         }
 
-        $subject  = '';
-        $bodyText = '';
-        $bodyHtml = '';
-
-        // Load the configured template (with session-language fallback).
+        // Modèle choisi dans les réglages (langue de la session, sinon par défaut) ; absent ou vide, texte du plugin.
+        $mail = PluginTickettransferConfig::mailDefs()['transfer'];
         $templateId = (int) (PluginTickettransferConfig::getConfig()['notificationtemplates_id'] ?? 0);
         if ($templateId > 0) {
             $curLang = $_SESSION['glpilanguage'] ?? ($CFG_GLPI['language'] ?? 'fr_FR');
@@ -283,35 +280,23 @@ if (isset($_POST['transfer'])) {
                 'LIMIT'  => 1,
             ])->current();
             if (is_array($tpl)) {
-                $subject  = strtr((string) ($tpl['subject'] ?? ''), $tags);
-                $bodyText = strtr((string) ($tpl['content_text'] ?? ''), $tags);
-                $bodyHtml = strtr((string) ($tpl['content_html'] ?? ''), $htmlTags);
+                if ((string) $tpl['subject'] !== '') {
+                    $mail['subject'] = (string) $tpl['subject'];
+                }
+                if ((string) $tpl['content_text'] !== '' || (string) $tpl['content_html'] !== '') {
+                    $mail['text'] = (string) $tpl['content_text'];
+                    $mail['html'] = (string) $tpl['content_html'];
+                }
             }
         }
-
-        // Built-in fallback when no template/translation is configured.
-        if ($subject === '') {
-            $subject = sprintf('[GLPI] %s #%d', __('Ticket transféré', 'tickettransfer'), $ticketId);
+        // Sans commentaire, pas de ligne « Commentaire » vide dans le mail.
+        if ($transferComment === '') {
+            $mail['text'] = PluginTickettransferConfig::dropEmptyTag($mail['text'], '##transfer.comment##', false);
+            $mail['html'] = PluginTickettransferConfig::dropEmptyTag($mail['html'], '##transfer.comment##', true);
         }
-        if ($bodyText === '' && $bodyHtml === '') {
-            $textLines = [
-                sprintf(__('Ticket #%d transféré par %s', 'tickettransfer'), $ticketId, $senderName),
-                sprintf(__('Titre : %s', 'tickettransfer'), $ticket->getName()),
-                sprintf(__('Lien : %s', 'tickettransfer'), $ticketUrl),
-            ];
-            $htmlLines = [
-                sprintf(__('Ticket #%d transféré par %s', 'tickettransfer'), $ticketId, $htmlTags['##transfer.author##']),
-                sprintf(__('Titre : %s', 'tickettransfer'), $htmlTags['##ticket.title##']),
-                sprintf(__('Lien : %s', 'tickettransfer'), "<a href=\"{$htmlTags['##ticket.url##']}\">{$htmlTags['##ticket.url##']}</a>"),
-            ];
-            if ($transferComment !== '') {
-                $commentLabel = __('Commentaire', 'tickettransfer');
-                $textLines[] = $commentLabel . ' : ' . $transferComment;
-                $htmlLines[] = $commentLabel . ' : ' . $htmlTags['##transfer.comment##'];
-            }
-            $bodyText = implode(PHP_EOL, $textLines);
-            $bodyHtml = implode('<br>', $htmlLines);
-        }
+        $subject  = strtr($mail['subject'], $tags);
+        $bodyText = strtr($mail['text'], $tags);
+        $bodyHtml = strtr($mail['html'], $htmlTags);
 
         // File d'attente des notifications de GLPI, envoi immédiat : le résultat s'affiche tout de suite comme avant ;
         // un envoi en échec reste en file et GLPI le réessaie (tâche « queuednotification »). Une ligne par
@@ -323,7 +308,7 @@ if (isset($_POST['transfer'])) {
             'entities_id' => (int) ($ticket->fields['entities_id'] ?? 0),
             'event'       => 'plugin_tickettransfer_transfer',
             'subject'     => $subject,
-            'text'        => $bodyText !== '' ? $bodyText : strip_tags($bodyHtml),
+            'text'        => $bodyText !== '' ? $bodyText : PluginTickettransferMailtemplate::text($bodyHtml),
             'html'        => $bodyHtml !== '' ? $bodyHtml : nl2br(htmlescape($bodyText)),
             'to'          => array_map(static fn($recipient): array => [(string) $recipient, ''], $recipients),
             'from'        => !empty($sender['email']) ? [(string) $sender['email'], (string) ($sender['name'] ?? '')] : null,

@@ -17,7 +17,8 @@ nav_order: 1
 | `front/ajax/transfertargets.php` | Recherche combinée utilisateurs + groupes de la liste des destinataires. |
 | `inc/transfer.class.php` | `PluginTickettransferTransfer` : un transfert (auteur, commentaire) et sa ligne d'historique. |
 | `inc/mailqueue.class.php` | Mail par la file des notifications de GLPI, envoi immédiat, repli en envoi direct. |
-| `inc/config.class.php`, `front/config.form.php` | Réglages généraux (statut, autorisations, gabarit). |
+| `inc/mailtemplate.class.php` | `PluginTickettransferMailtemplate` : présentation du mail, suivi du modèle, carte « Modèles de mails », images en envoi direct. |
+| `inc/config.class.php`, `front/config.form.php` | Réglages généraux (statut, autorisations, gabarit) ; `mailDefs()` décrit le modèle du mail. |
 | `inc/preference.class.php`, `front/preference.form.php` | Préférences de l'utilisateur, statut effectif (`getEffectiveStatusSetting`). |
 | `inc/profile.class.php` | Droit `plugin_tickettransfer` : transférer (1), préférences (2). |
 
@@ -45,6 +46,20 @@ sequenceDiagram
     F->>G: Log::history (action de plugin, new_id = transfert)
     F-->>T: « Ticket transféré. »
 ```
+
+## Le modèle du mail
+
+`PluginTickettransferConfig::mailDefs()` décrit le modèle : numéro, objet, HTML, texte, et empreintes des textes livrés
+avant (`previous`). Le modèle en base est reconnu par son commentaire, `Created by the plugin tickettransfer`.
+
+À « Mettre à jour », `installNotificationTemplate()` compare l'empreinte du modèle en base (`fingerprint()` : objet et
+HTML, sans les espaces) :
+
+- c'est celle d'un ancien texte : le texte actuel le remplace, sur place (même numéro) ;
+- sinon : le modèle a été modifié, il n'est pas touché.
+
+**Changer le texte livré** : ajoutez d'abord l'empreinte du texte actuel à `previous`, sinon les modèles installés
+seront pris pour des modèles modifiés.
 
 ## Données
 

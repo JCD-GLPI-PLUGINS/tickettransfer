@@ -23,6 +23,10 @@ droit de modifier les **entités** le voit sur tous les tickets qu'il peut consu
 **Configuration → Générale → onglet Transfert de ticket**, ou **Configuration → Plugins → Transfert de ticket**. Il
 faut le droit *Configuration : mettre à jour* ; GLPI 12 redemande en plus votre mot de passe (*Zone sensible*).
 
+Les cases de la carte **Transfert de ticket** contrôlent le statut et les possibilités de modification. Le gabarit d’e-mail figure dans sa propre carte. Le bouton **Sauvegarder** est en bas à droite.
+
+![Les réglages généraux de Transfert de ticket](../images/admin_config.png)
+
 | Réglage | Effet |
 |---|---|
 | **Modifier le statut du ticket après transfert (valeur par défaut globale)** et **Statut par défaut après transfert** | Le statut que prend le ticket après un transfert, pour tout le monde. |
@@ -43,7 +47,7 @@ Si la fenêtre propose la liste des statuts, le choix fait au moment du transfer
 
 ## Le mail
 
-Le gabarit se modifie dans **Configuration → Notifications → Gabarits de notifications → Transfert de ticket**, une
+Le gabarit se modifie dans **Configuration → Notifications → Modèles de notifications → Transfert de ticket**, une
 traduction par langue (celle de la session de l'expéditeur est prise, sinon la traduction par défaut). Balises
 reconnues :
 
@@ -54,6 +58,25 @@ reconnues :
 | `##ticket.url##` | Lien vers le ticket (adresse de GLPI de la configuration générale) |
 | `##transfer.author##` | Nom de la personne qui transfère |
 | `##transfer.recipients##` | Noms des destinataires |
-| `##transfer.comment##` | Commentaire saisi, ou *(aucun)* |
+| `##transfer.comment##` | Commentaire saisi |
 
-Sans gabarit utilisable, le plugin envoie un mail simple : numéro, titre, lien et commentaire.
+Sans commentaire, la ligne du tableau qui contient cette balise est retirée du mail. Placée ailleurs, la balise donne
+*(aucun)*.
+
+Sans gabarit choisi, ou s'il est vide, le mail part avec le texte du plugin.
+
+### Ajouter un logo ou un texte
+
+Le modèle livré est neutre : ni logo, ni nom de société. Pour y mettre les vôtres :
+
+1. **Configuration → Notifications → Modèles de notifications → Transfert de ticket**, puis ouvrez sa traduction.
+2. Cliquez dans la case vide à gauche du titre, insérez l'image et réglez sa taille.
+3. Ajoutez votre texte où vous voulez, puis enregistrez.
+
+### La carte « Modèles de mails »
+
+En bas de la page de réglages, elle donne l'état du modèle :
+
+- **À jour** : c'est le texte du plugin. Une mise à jour du plugin le remplace s'il change.
+- **Modifié, texte conservé** : vous l'avez changé, aucune mise à jour n'y touche. **Reprendre le nouveau modèle**
+  remet le texte du plugin ; votre texte et votre logo sont alors perdus.

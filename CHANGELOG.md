@@ -1,5 +1,16 @@
 # Journal des changements
 
+## 1.1.5 — 2026-12-23
+
+- **Mail de transfert** : nouvelle présentation, sobre et neutre (ni logo, ni nom de société). Les mêmes balises, le même objet et les mêmes destinataires.
+- Sans commentaire, la ligne « Commentaire » n'apparaît plus.
+- **Carte « Modèles de mails »** en bas des réglages : elle dit si le modèle est à jour ou modifié, avec un bouton pour reprendre celui du plugin.
+- Mise à jour : un modèle jamais modifié prend la nouvelle présentation ; un modèle modifié est gardé.
+- Sans modèle choisi, le mail part avec cette même présentation.
+- Une image ajoutée au modèle est jointe au mail, même quand la file d'attente de GLPI est indisponible.
+
+Copier le dossier de la version prévue pour votre GLPI, puis choisir « Mettre à jour » et « Activer » dans **Configuration → Plugins**.
+
 ## 1.1.4 — 2026-12-10
 
 Les options de statut et le gabarit de notification sont présentés dans deux cartes, avec les champs natifs de GLPI.

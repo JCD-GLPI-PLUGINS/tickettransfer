@@ -23,8 +23,8 @@ Transfert de ticket (*tickettransfer*) est un plugin pour GLPI qui ajoute au tic
 
 | GLPI | Branche | Version du plugin | Téléchargement |
 |---|---|---|---|
-| 12.0.x | `GLPI_12` | 1.1.4 | `tickettransfer-1.1.4_glpi12` |
-| 11.0.x | `GLPI_11` | 1.1.4 | `tickettransfer-1.1.4_glpi11` |
+| 12.0.x | `GLPI_12` | 1.1.5 | `tickettransfer-1.1.5_glpi12` |
+| 11.0.x | `GLPI_11` | 1.1.5 | `tickettransfer-1.1.5_glpi11` |
 
 Prenez la version qui correspond à votre GLPI : une version prévue pour une série de GLPI ne s'installe pas sur une autre.
 
